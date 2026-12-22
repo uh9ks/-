@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE FEEDING PROJECT</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #171923;
+    color: #d8e2d0;
+    font-family: "Courier New", monospace;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    border: 2px solid #829477;
+    background: #222a27;
+    padding: 25px;
+    box-shadow: 8px 8px 0 #080b0a;
+}
+
+header {
+    text-align: center;
+    border-bottom: 2px dashed #829477;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    color: #c4df8b;
+    font-size: clamp(25px, 5vw, 42px);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #a6b69a;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.status {
+    color: #c4df8b;
+    border: 1px solid #829477;
+    padding: 8px;
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+h2 {
+    color: #c4df8b;
+    font-size: 18px;
+    border-left: 4px solid #c4df8b;
+    padding-left: 10px;
+}
+
+.panel {
+    border: 1px solid #60745f;
+    background: #1b211f;
+    padding: 18px;
+    margin: 20px 0;
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    color: #bdcbb4;
+    font-size: 13px;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    border: 1px solid #829477;
+    background: #29342d;
+    color: #e2eadc;
+}
+
+button {
+    background: #a9c77b;
+    color: #172019;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 18px;
+}
+
+button:hover {
+    background: #d0e9a4;
+}
+
+.food-card {
+    border: 1px solid #536951;
+    padding: 12px;
+    margin: 10px 0;
+    cursor: pointer;
+    background: #222b25;
+}
+
+.food-card:hover {
+    border-color: #c4df8b;
+    background: #303d32;
+}
+
+.food-name {
+    color: #c4df8b;
+    font-weight: bold;
+}
+
+.food-info {
+    font-size: 12px;
+    color: #a6b69a;
+    margin-top: 6px;
+}
+
+.result {
+    display: none;
+    border: 1px solid #c4df8b;
+    padding: 18px;
+    margin-top: 20px;
+    background: #273429;
+}
+
+.result h3 {
+    color: #c4df8b;
+}
+
+.nutrition-row {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dashed #52654e;
+    padding: 9px 0;
+    gap: 12px;
+}
+
+footer {
+    text-align: center;
+    color: #81917e;
+    font-size: 11px;
+    margin-top: 30px;
+    line-height: 1.8;
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>THE FEEDING PROJECT</h1>
+    <div class="subtitle">
+        FOOD MANAGEMENT SIMULATION SYSTEM
+    </div>
+    <div class="status">
+        ● SYSTEM ONLINE
+    </div>
+</header>
+
+<section>
+    <h2>01 / FOOD DATABASE</h2>
+    <p style="font-size:13px;color:#a6b69a;">
+        登録されている食品を選択してください。
+    </p>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="食品名・IDで検索..."
+        oninput="displayFoods()"
+    >
+
+    <div id="foodList"></div>
+</section>
+
+<section class="panel">
+    <h2>02 / NUTRITION CALCULATOR</h2>
+
+    <label for="foodSelect">食品を選択</label>
+    <select id="foodSelect"></select>
+
+    <label for="grams">食べる量（g）</label>
+    <input
+        type="number"
+        id="grams"
+        value="150"
+        min="0"
+        step="1"
+    >
+
+    <button onclick="calculateNutrition()">
+        CALCULATE NUTRITION
+    </button>
+
+    <div class="result" id="result">
+        <h3 id="resultTitle">NUTRITION RESULT</h3>
+        <div id="nutritionDetails"></div>
+        <p id="source" style="font-size:11px;color:#a6b69a;"></p>
+    </div>
+</section>
+
+<footer>
+    THE FEEDING PROJECT © 2026<br>
+    FOOD DATABASE / VERSION 1.0<br>
+    REAL FOOD DATA AND FICTIONAL CREATURES
+</footer>
+
+</div>
+
+<script>
+
+// ==================================
+// FOOD DATABASE
+// 栄養成分は可食部100gあたり
+// ==================================
+
+const foods = [
+    {
+        id: "JP0001",
+        name: "炊いた白米",
+        category: "穀類",
+        kcal: 156,
+        protein: 2.5,
+        fat: 0.3,
+        carbs: 37.1,
+        fiber: 1.5,
+        source: "日本食品標準成分表（八訂）増補2023年"
+    }
+];
+
+// ==================================
+// FOOD LIST
+// ==================================
+
+function displayFoods() {
+
+    const list = document.getElementById("foodList");
+    const select = document.getElementById("foodSelect");
+    const keyword = document
+        .getElementById("search")
+        .value.toLowerCase();
+
+    list.innerHTML = "";
+    select.innerHTML = "";
+
+    const filteredFoods = foods.filter(food =>
+        food.name.toLowerCase().includes(keyword) ||
+        food.id.toLowerCase().includes(keyword) ||
+        food.category.toLowerCase().includes(keyword)
+    );
+
+    if (filteredFoods.length === 0) {
+        list.textContent = "該当する食品がありません。";
+        return;
+    }
+
+    filteredFoods.forEach(food => {
+
+        const card = document.createElement("div");
+        card.className = "food-card";
+
+        const name = document.createElement("div");
+        name.className = "food-name";
+        name.textContent = food.name;
+
+        const info = document.createElement("div");
+        info.className = "food-info";
+        info.textContent =
+            food.id + " / " +
+            food.category + " / " +
+            food.kcal + " kcal / 100g";
+
+        card.appendChild(name);
+        card.appendChild(info);
+
+        card.addEventListener("click", () => {
+            document.getElementById("foodSelect").value = food.id;
+        });
+
+        list.appendChild(card);
+
+        const option = document.createElement("option");
+        option.value = food.id;
+        option.textContent = food.name;
+
+        select.appendChild(option);
+    });
+}
+
+// ==================================
+// NUTRITION CALCULATION
+// ==================================
+
+function calculateNutrition() {
+
+    const foodId =
+        document.getElementById("foodSelect").value;
+
+    const grams =
+        Number(document.getElementById("grams").value);
+
+    const food = foods.find(item => item.id === foodId);
+
+    if (!food) {
+        alert("食品を選択してください。");
+        return;
+    }
+
+    if (!Number.isFinite(grams) || grams < 0) {
+        alert("0以上の正しい重量を入力してください。");
+        return;
+    }
+
+    const ratio = grams / 100;
+
+    const nutrition = {
+        kcal: food.kcal * ratio,
+        protein: food.protein * ratio,
+        fat: food.fat * ratio,
+        carbs: food.carbs * ratio,
+        fiber: food.fiber * ratio
+    };
+
+    document.getElementById("resultTitle").textContent =
+        food.name + " / " + grams + "g";
+
+    const details = document.getElementById("nutritionDetails");
+
+    details.innerHTML = "";
+
+    const rows = [
+        ["エネルギー", nutrition.kcal.toFixed(1) + " kcal"],
+        ["たんぱく質", nutrition.protein.toFixed(1) + " g"],
+        ["脂質", nutrition.fat.toFixed(1) + " g"],
+        ["炭水化物", nutrition.carbs.toFixed(1) + " g"],
+        ["食物繊維", nutrition.fiber.toFixed(1) + " g"]
+    ];
+
+    rows.forEach(row => {
+
+        const div = document.createElement("div");
+        div.className = "nutrition-row";
+
+        const label = document.createElement("span");
+        label.textContent = row[0];
+
+        const value = document.createElement("strong");
+        value.textContent = row[1];
+
+        div.appendChild(label);
+        div.appendChild(value);
+
+        details.appendChild(div);
+    });
+
+    document.getElementById("source").textContent =
+        "DATA SOURCE: " + food.source;
+
+    document.getElementById("result").style.display = "block";
+}
+
+// ==================================
+// START SYSTEM
+// ==================================
+
+displayFoods();
+
+</script>
+
+</body>
+</html>
