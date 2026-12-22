@@ -7,68 +7,84 @@
 <title>THE FEEDING PROJECT</title>
 
 <style>
+:root {
+    --bg: #171923;
+    --panel: #222a27;
+    --inside: #1b211f;
+    --green: #c4df8b;
+    --muted: #a6b69a;
+    --border: #829477;
+    --text: #d8e2d0;
+}
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    padding: 25px;
-    background: #171923;
-    color: #d8e2d0;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--text);
     font-family: "Courier New", monospace;
 }
 
 .container {
-    max-width: 850px;
+    max-width: 900px;
     margin: auto;
-    border: 2px solid #829477;
-    background: #222a27;
     padding: 25px;
+    background: var(--panel);
+    border: 2px solid var(--border);
     box-shadow: 8px 8px 0 #080b0a;
 }
 
 header {
     text-align: center;
-    border-bottom: 2px dashed #829477;
-    padding-bottom: 20px;
+    border-bottom: 2px dashed var(--border);
+    padding-bottom: 22px;
     margin-bottom: 25px;
 }
 
 h1 {
-    color: #c4df8b;
+    color: var(--green);
     font-size: clamp(25px, 5vw, 42px);
     letter-spacing: 3px;
     margin-bottom: 8px;
 }
 
 .subtitle {
-    color: #a6b69a;
+    color: var(--muted);
     font-size: 12px;
     letter-spacing: 2px;
 }
 
 .status {
-    color: #c4df8b;
-    border: 1px solid #829477;
-    padding: 8px;
     display: inline-block;
+    color: var(--green);
+    border: 1px solid var(--border);
+    padding: 8px;
     margin-top: 12px;
     font-size: 12px;
 }
 
 h2 {
-    color: #c4df8b;
-    font-size: 18px;
-    border-left: 4px solid #c4df8b;
+    color: var(--green);
+    font-size: 17px;
+    border-left: 4px solid var(--green);
     padding-left: 10px;
 }
 
 .panel {
     border: 1px solid #60745f;
-    background: #1b211f;
+    background: var(--inside);
     padding: 18px;
     margin: 20px 0;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
 }
 
 label {
@@ -82,10 +98,11 @@ input, select, button {
     width: 100%;
     padding: 12px;
     font-family: inherit;
-    font-size: 15px;
-    border: 1px solid #829477;
+    font-size: 14px;
+    border: 1px solid var(--border);
     background: #29342d;
     color: #e2eadc;
+    border-radius: 2px;
 }
 
 button {
@@ -93,11 +110,18 @@ button {
     color: #172019;
     font-weight: bold;
     cursor: pointer;
-    margin-top: 18px;
+    margin-top: 15px;
 }
 
 button:hover {
     background: #d0e9a4;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
 }
 
 .food-card {
@@ -109,39 +133,72 @@ button:hover {
 }
 
 .food-card:hover {
-    border-color: #c4df8b;
+    border-color: var(--green);
     background: #303d32;
 }
 
 .food-name {
-    color: #c4df8b;
+    color: var(--green);
     font-weight: bold;
 }
 
 .food-info {
     font-size: 12px;
-    color: #a6b69a;
+    color: var(--muted);
     margin-top: 6px;
 }
 
 .result {
     display: none;
-    border: 1px solid #c4df8b;
+    border: 1px solid var(--green);
     padding: 18px;
     margin-top: 20px;
     background: #273429;
 }
 
 .result h3 {
-    color: #c4df8b;
+    color: var(--green);
+    margin-top: 0;
 }
 
 .nutrition-row {
     display: flex;
     justify-content: space-between;
     border-bottom: 1px dashed #52654e;
-    padding: 9px 0;
+    padding: 10px 0;
     gap: 12px;
+    font-size: 13px;
+}
+
+.nutrition-row strong {
+    text-align: right;
+    color: var(--green);
+}
+
+.profile-header {
+    color: var(--green);
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.profile-subtitle {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+.tag {
+    display: inline-block;
+    border: 1px solid var(--border);
+    padding: 5px 8px;
+    color: var(--green);
+    font-size: 11px;
+    margin: 3px;
+}
+
+.divider {
+    border-top: 1px dashed #52654e;
+    margin: 18px 0;
 }
 
 footer {
@@ -152,13 +209,17 @@ footer {
     line-height: 1.8;
 }
 
-@media (max-width: 500px) {
+@media (max-width: 550px) {
     body {
         padding: 10px;
     }
 
     .container {
         padding: 15px;
+    }
+
+    .nutrition-row {
+        font-size: 12px;
     }
 }
 </style>
@@ -170,56 +231,103 @@ footer {
 
 <header>
     <h1>THE FEEDING PROJECT</h1>
+
     <div class="subtitle">
         FOOD MANAGEMENT SIMULATION SYSTEM
     </div>
+
     <div class="status">
         ● SYSTEM ONLINE
     </div>
 </header>
 
+
+<!-- ==================================
+     FOOD DATABASE
+================================== -->
+
 <section>
     <h2>01 / FOOD DATABASE</h2>
-    <p style="font-size:13px;color:#a6b69a;">
-        登録されている食品を選択してください。
+
+    <p class="description">
+        登録されている食品を検索できます。
+        食品をクリックすると計算画面に選択されます。
     </p>
 
     <input
         type="text"
         id="search"
-        placeholder="食品名・IDで検索..."
-        oninput="displayFoods()"
+        placeholder="食品名・ID・分類で検索..."
     >
 
     <div id="foodList"></div>
 </section>
 
 
+<!-- ==================================
+     CLIENT GENERATOR
+================================== -->
+
 <section class="panel">
+
     <h2>02 / NEW CLIENT</h2>
 
-    <p style="font-size:13px;color:#a6b69a;">
-        新しい依頼人を生成してください。
+    <p class="description">
+        新しい依頼人を生成します。<br>
+        依頼人の特徴に合わせて、3日間の食事プランを考えましょう。
     </p>
 
-    <button onclick="generateClient()">
+    <button id="generateButton">
         GENERATE NEW CLIENT
     </button>
 
     <div id="clientResult" class="result">
-        <h3 id="clientName"></h3>
+
+        <div class="profile-header" id="clientName"></div>
+
+        <div class="profile-subtitle" id="clientSubtitle"></div>
+
+        <div id="clientTags"></div>
+
+        <div class="divider"></div>
+
+        <h3>CLIENT PROFILE</h3>
+
         <div id="clientDetails"></div>
+
+        <div class="divider"></div>
+
+        <h3>CLIENT REQUEST</h3>
+
+        <div id="clientGoal"></div>
+
     </div>
+
 </section>
 
-    
-<section class="panel">
-    <h2>03　/ NUTRITION CALCULATOR</h2>
 
-    <label for="foodSelect">食品を選択</label>
+<!-- ==================================
+     NUTRITION CALCULATOR
+================================== -->
+
+<section class="panel">
+
+    <h2>03 / NUTRITION CALCULATOR</h2>
+
+    <p class="description">
+        食品と重量を選択すると栄養情報を計算します。
+    </p>
+
+    <label for="foodSelect">
+        食品を選択
+    </label>
+
     <select id="foodSelect"></select>
 
-    <label for="grams">食べる量（g）</label>
+    <label for="grams">
+        食べる量（g）
+    </label>
+
     <input
         type="number"
         id="grams"
@@ -228,33 +336,46 @@ footer {
         step="1"
     >
 
-    <button onclick="calculateNutrition()">
+    <button id="calculateButton">
         CALCULATE NUTRITION
     </button>
 
-    <div class="result" id="result">
-        <h3 id="resultTitle">NUTRITION RESULT</h3>
+    <div class="result" id="nutritionResult">
+
+        <h3 id="resultTitle">
+            NUTRITION RESULT
+        </h3>
+
         <div id="nutritionDetails"></div>
-        <p id="source" style="font-size:11px;color:#a6b69a;"></p>
+
+        <p
+            id="source"
+            class="description"
+        ></p>
+
     </div>
+
 </section>
+
 
 <footer>
     THE FEEDING PROJECT © 2026<br>
-    FOOD DATABASE / VERSION 1.0<br>
-    REAL FOOD DATA AND FICTIONAL CREATURES
+    FOOD DATABASE / VERSION 1.1<br>
+    A THREE-DAY FOOD MANAGEMENT SIMULATION
 </footer>
 
 </div>
 
+
 <script>
 
-// ==================================
-// FOOD DATABASE
+// ==========================================
+// 01 / FOOD DATABASE
 // 栄養成分は可食部100gあたり
-// ==================================
+// ==========================================
 
 const foods = [
+
     {
         id: "JP0001",
         name: "炊いた白米",
@@ -266,70 +387,130 @@ const foods = [
         fiber: 1.5,
         source: "日本食品標準成分表（八訂）増補2023年"
     }
+
 ];
 
-// ==================================
-// FOOD LIST
-// ==================================
+
+// ==========================================
+// 02 / BASIC FUNCTIONS
+// ==========================================
+
+function randomItem(array) {
+
+    return array[
+        Math.floor(Math.random() * array.length)
+    ];
+
+}
+
+
+function randomNumber(min, max) {
+
+    return Math.floor(
+        Math.random() * (max - min + 1)
+    ) + min;
+
+}
+
+
+// ==========================================
+// 03 / FOOD LIST
+// ==========================================
 
 function displayFoods() {
 
     const list = document.getElementById("foodList");
+
     const select = document.getElementById("foodSelect");
+
     const keyword = document
         .getElementById("search")
-        .value.toLowerCase();
+        .value
+        .trim()
+        .toLowerCase();
+
+    const previousValue = select.value;
 
     list.innerHTML = "";
+
     select.innerHTML = "";
 
-    const filteredFoods = foods.filter(food =>
-        food.name.toLowerCase().includes(keyword) ||
-        food.id.toLowerCase().includes(keyword) ||
-        food.category.toLowerCase().includes(keyword)
-    );
+    const filteredFoods = foods.filter(food => {
+
+        return (
+            food.name.toLowerCase().includes(keyword) ||
+            food.id.toLowerCase().includes(keyword) ||
+            food.category.toLowerCase().includes(keyword)
+        );
+
+    });
 
     if (filteredFoods.length === 0) {
+
         list.textContent = "該当する食品がありません。";
+
         return;
+
     }
 
     filteredFoods.forEach(food => {
 
         const card = document.createElement("div");
+
         card.className = "food-card";
 
         const name = document.createElement("div");
+
         name.className = "food-name";
+
         name.textContent = food.name;
 
         const info = document.createElement("div");
+
         info.className = "food-info";
+
         info.textContent =
             food.id + " / " +
             food.category + " / " +
             food.kcal + " kcal / 100g";
 
         card.appendChild(name);
+
         card.appendChild(info);
 
         card.addEventListener("click", () => {
-            document.getElementById("foodSelect").value = food.id;
+
+            select.value = food.id;
+
+            document.getElementById("nutritionResult")
+                .style.display = "none";
+
         });
 
         list.appendChild(card);
 
         const option = document.createElement("option");
+
         option.value = food.id;
+
         option.textContent = food.name;
 
         select.appendChild(option);
+
     });
+
+    if (filteredFoods.some(food => food.id === previousValue)) {
+
+        select.value = previousValue;
+
+    }
+
 }
 
-// ==================================
-// NUTRITION CALCULATION
-// ==================================
+
+// ==========================================
+// 04 / NUTRITION CALCULATOR
+// ==========================================
 
 function calculateNutrition() {
 
@@ -342,75 +523,123 @@ function calculateNutrition() {
     const food = foods.find(item => item.id === foodId);
 
     if (!food) {
+
         alert("食品を選択してください。");
+
         return;
+
     }
 
-    if (!Number.isFinite(grams) || grams < 0) {
+    if (
+        !Number.isFinite(grams) ||
+        grams < 0 ||
+        document.getElementById("grams").value.trim() === ""
+    ) {
+
         alert("0以上の正しい重量を入力してください。");
+
         return;
+
     }
 
     const ratio = grams / 100;
 
     const nutrition = {
+
         kcal: food.kcal * ratio,
+
         protein: food.protein * ratio,
+
         fat: food.fat * ratio,
+
         carbs: food.carbs * ratio,
+
         fiber: food.fiber * ratio
+
     };
 
     document.getElementById("resultTitle").textContent =
         food.name + " / " + grams + "g";
 
-    const details = document.getElementById("nutritionDetails");
+    const details =
+        document.getElementById("nutritionDetails");
 
     details.innerHTML = "";
 
     const rows = [
+
         ["エネルギー", nutrition.kcal.toFixed(1) + " kcal"],
+
         ["たんぱく質", nutrition.protein.toFixed(1) + " g"],
+
         ["脂質", nutrition.fat.toFixed(1) + " g"],
+
         ["炭水化物", nutrition.carbs.toFixed(1) + " g"],
+
         ["食物繊維", nutrition.fiber.toFixed(1) + " g"]
+
     ];
 
     rows.forEach(row => {
 
         const div = document.createElement("div");
+
         div.className = "nutrition-row";
 
         const label = document.createElement("span");
+
         label.textContent = row[0];
 
         const value = document.createElement("strong");
+
         value.textContent = row[1];
 
         div.appendChild(label);
+
         div.appendChild(value);
 
         details.appendChild(div);
+
     });
 
     document.getElementById("source").textContent =
         "DATA SOURCE: " + food.source;
 
-    document.getElementById("result").style.display = "block";
+    document.getElementById("nutritionResult")
+        .style.display = "block";
+
 }
 
 
-// ==================================
-// RANDOM CLIENT GENERATOR
-// ==================================
+// ==========================================
+// 05 / CLIENT DATA
+// ==========================================
 
-function randomItem(array) {
-    return array[Math.floor(Math.random() * array.length)];
-}
+const humanNames = [
+    "Alex", "Mia", "Oliver", "Luna",
+    "Noah", "Emma", "Leo", "Sofia",
+    "Ethan", "Chloe", "Jack", "Ivy"
+];
 
-function randomNumber(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
-}
+const dogNames = [
+    "Pochi", "Coco", "Milo", "Lulu",
+    "Buddy", "Momo", "Cookie", "Max"
+];
+
+const bearNames = [
+    "Bruno", "Rocky", "Maple", "Bobby",
+    "Honey", "Oak", "Berry"
+];
+
+const monsterNames = [
+    "Mog", "Zuzu", "Nono", "Poko",
+    "Blim", "Goro", "Mumu", "Ruru"
+];
+
+
+// ==========================================
+// 06 / RANDOM CLIENT GENERATOR
+// ==========================================
 
 function generateClient() {
 
@@ -421,17 +650,51 @@ function generateClient() {
         "Monster"
     ]);
 
-    let client = {};
+    let client = {
+
+        species: species,
+
+        name: "",
+
+        age: 0,
+
+        weight: 0,
+
+        height: null,
+
+        bodyType: "",
+
+        favorite: "",
+
+        dislike: "",
+
+        appetite: "",
+
+        stomach: "",
+
+        activity: "",
+
+        budget: 0,
+
+        goal: "",
+
+        request: ""
+
+    };
+
+
+    // HUMAN
 
     if (species === "Human") {
 
-        client.name = randomItem([
-            "Alex", "Mia", "Oliver", "Luna",
-            "Noah", "Emma", "Leo", "Sofia"
-        ]);
+        client.name = randomItem(humanNames);
 
         client.age = randomNumber(18, 65);
+
         client.weight = randomNumber(45, 100);
+
+        client.height = randomNumber(150, 195);
+
         client.bodyType = randomItem([
             "太りやすい",
             "痩せやすい",
@@ -440,31 +703,71 @@ function generateClient() {
         ]);
 
         client.favorite = randomItem([
-            "お肉", "パン", "甘いもの",
-            "魚", "果物"
+            "お肉",
+            "パン",
+            "甘いもの",
+            "魚",
+            "果物"
         ]);
 
         client.dislike = randomItem([
-            "苦い野菜", "辛い料理",
-            "魚", "酸っぱいもの"
+            "苦い野菜",
+            "辛い料理",
+            "魚",
+            "酸っぱいもの"
         ]);
 
-    } else if (species === "Dog") {
-
-        client.name = randomItem([
-            "Pochi", "Coco", "Milo", "Lulu"
+        client.appetite = randomItem([
+            "少食",
+            "普通",
+            "食欲旺盛"
         ]);
+
+        client.stomach = randomItem([
+            "小さめ",
+            "普通",
+            "大きめ"
+        ]);
+
+        client.activity = randomItem([
+            "デスクワーク中心",
+            "軽い運動をする",
+            "よく身体を動かす"
+        ]);
+
+        client.budget = randomNumber(1500, 8000);
+
+        client.goal = randomItem([
+            "健康的な食生活を目指す",
+            "体重を増やす",
+            "体重を維持する",
+            "食生活を改善する"
+        ]);
+
+    }
+
+
+    // DOG
+
+    else if (species === "Dog") {
+
+        client.name = randomItem(dogNames);
 
         client.age = randomNumber(1, 15);
+
         client.weight = randomNumber(3, 35);
+
+        client.height = null;
+
         client.bodyType = randomItem([
             "活動的",
-            "運動が少ない",
+            "運動量が少ない",
             "食欲旺盛"
         ]);
 
         client.favorite = randomItem([
-            "犬用フード", "犬用おやつ"
+            "犬用フード",
+            "犬用おやつ"
         ]);
 
         client.dislike = randomItem([
@@ -472,14 +775,47 @@ function generateClient() {
             "硬い食べ物"
         ]);
 
-    } else if (species === "Bear") {
-
-        client.name = randomItem([
-            "Bruno", "Rocky", "Maple", "Bobby"
+        client.appetite = randomItem([
+            "少食",
+            "普通",
+            "食欲旺盛"
         ]);
 
+        client.stomach = randomItem([
+            "小さめ",
+            "普通",
+            "大きめ"
+        ]);
+
+        client.activity = randomItem([
+            "室内中心",
+            "散歩が好き",
+            "運動が大好き"
+        ]);
+
+        client.budget = randomNumber(1000, 5000);
+
+        client.goal = randomItem([
+            "健康的な生活を目指す",
+            "食事習慣を整える",
+            "適切な食事量を考える"
+        ]);
+
+    }
+
+
+    // BEAR
+
+    else if (species === "Bear") {
+
+        client.name = randomItem(bearNames);
+
         client.age = randomNumber(2, 25);
+
         client.weight = randomNumber(80, 450);
+
+        client.height = randomNumber(100, 250);
+
         client.bodyType = randomItem([
             "活動的",
             "食欲旺盛",
@@ -487,21 +823,57 @@ function generateClient() {
         ]);
 
         client.favorite = randomItem([
-            "果物", "魚", "植物"
+            "果物",
+            "魚",
+            "植物"
         ]);
 
         client.dislike = randomItem([
-            "苦い植物", "酸っぱい果物"
+            "苦い植物",
+            "酸っぱい果物"
         ]);
 
-    } else {
-
-        client.name = randomItem([
-            "Mog", "Zuzu", "Nono", "Poko"
+        client.appetite = randomItem([
+            "普通",
+            "食欲旺盛",
+            "大食い"
         ]);
+
+        client.stomach = randomItem([
+            "普通",
+            "大きめ",
+            "とても大きい"
+        ]);
+
+        client.activity = randomItem([
+            "森を歩く",
+            "よく動き回る",
+            "のんびり過ごす"
+        ]);
+
+        client.budget = randomNumber(3000, 10000);
+
+        client.goal = randomItem([
+            "健康的に過ごす",
+            "食生活を整える",
+            "適切な食事を考える"
+        ]);
+
+    }
+
+
+    // MONSTER
+
+    else {
+
+        client.name = randomItem(monsterNames);
 
         client.age = randomNumber(1, 100);
+
         client.weight = randomNumber(10, 200);
+
+        client.height = randomNumber(30, 300);
+
         client.bodyType = randomItem([
             "魔力で成長する",
             "太りやすい",
@@ -512,7 +884,8 @@ function generateClient() {
         client.favorite = randomItem([
             "星屑ゼリー",
             "巨大キノコ",
-            "魔法スープ"
+            "魔法スープ",
+            "月の果実"
         ]);
 
         client.dislike = randomItem([
@@ -520,69 +893,190 @@ function generateClient() {
             "光る野菜",
             "苦い薬草"
         ]);
+
+        client.appetite = randomItem([
+            "少食",
+            "普通",
+            "大食い"
+        ]);
+
+        client.stomach = randomItem([
+            "小さめ",
+            "普通",
+            "巨大"
+        ]);
+
+        client.activity = randomItem([
+            "魔法の練習",
+            "森を探検",
+            "一日中眠る"
+        ]);
+
+        client.budget = randomNumber(500, 12000);
+
+        client.goal = randomItem([
+            "魔力を成長させる",
+            "健康的に成長する",
+            "体重を増やす",
+            "体調を整える"
+        ]);
+
     }
 
-    client.species = species;
 
-    client.goal = randomItem([
-        "健康的に成長する",
-        "体重を増やす",
-        "体重を維持する",
-        "体調を整える"
+    client.request = randomItem([
+        "3日間の食事を考えてほしい。",
+        "自分に合った食事を見つけたい。",
+        "好きなものを楽しみながら目標を達成したい。",
+        "食生活を見直したい。"
     ]);
 
     showClient(client);
+
 }
 
 
-// ==================================
-// DISPLAY CLIENT
-// ==================================
+// ==========================================
+// 07 / DISPLAY CLIENT
+// ==========================================
 
 function showClient(client) {
 
     document.getElementById("clientName").textContent =
         client.name;
 
+    document.getElementById("clientSubtitle").textContent =
+        "CLIENT ID: " +
+        client.species.toUpperCase() +
+        "-" +
+        randomNumber(1000, 9999);
+
+    const tags = document.getElementById("clientTags");
+
+    tags.innerHTML = "";
+
+    [
+        client.species,
+        client.bodyType,
+        client.appetite
+    ].forEach(text => {
+
+        const tag = document.createElement("span");
+
+        tag.className = "tag";
+
+        tag.textContent = text;
+
+        tags.appendChild(tag);
+
+    });
+
+
     const details = document.getElementById("clientDetails");
 
     details.innerHTML = "";
 
     const information = [
+
         ["SPECIES", client.species],
+
         ["AGE", client.age + " years"],
+
         ["WEIGHT", client.weight + " kg"],
+
         ["BODY TYPE", client.bodyType],
+
+        ["APPETITE", client.appetite],
+
+        ["STOMACH CAPACITY", client.stomach],
+
+        ["ACTIVITY", client.activity],
+
         ["FAVORITE FOOD", client.favorite],
+
         ["DISLIKED FOOD", client.dislike],
-        ["GOAL", client.goal]
+
+        ["DAILY BUDGET", client.budget + " credits"]
+
     ];
+
+    if (client.height !== null) {
+
+        information.splice(
+            3,
+            0,
+            ["HEIGHT / SIZE", client.height + " cm"]
+        );
+
+    }
 
     information.forEach(item => {
 
         const row = document.createElement("div");
+
         row.className = "nutrition-row";
 
         const label = document.createElement("span");
+
         label.textContent = item[0];
 
         const value = document.createElement("strong");
+
         value.textContent = item[1];
 
         row.appendChild(label);
+
         row.appendChild(value);
 
         details.appendChild(row);
+
     });
+
+
+    const goal = document.getElementById("clientGoal");
+
+    goal.innerHTML = "";
+
+    const goalText = document.createElement("p");
+
+    goalText.textContent = "GOAL: " + client.goal;
+
+    goal.appendChild(goalText);
+
+    const requestText = document.createElement("p");
+
+    requestText.className = "description";
+
+    requestText.textContent = "REQUEST: " + client.request;
+
+    goal.appendChild(requestText);
 
     document.getElementById("clientResult").style.display =
         "block";
+
 }
 
-    
-// ==================================
-// START SYSTEM
-// ==================================
+
+// ==========================================
+// 08 / EVENT LISTENERS
+// ==========================================
+
+document
+    .getElementById("search")
+    .addEventListener("input", displayFoods);
+
+document
+    .getElementById("calculateButton")
+    .addEventListener("click", calculateNutrition);
+
+document
+    .getElementById("generateButton")
+    .addEventListener("click", generateClient);
+
+
+// ==========================================
+// 09 / START SYSTEM
+// ==========================================
 
 displayFoods();
 
